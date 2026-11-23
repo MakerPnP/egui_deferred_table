@@ -23,13 +23,14 @@ include = [
 ]
 
 [dependencies]
-egui = { version = "0.36.0" }
+egui = { version = "0.37.0" }
 log = "0.4.27"
 serde = { version = "1.0.219", optional = true, features = ["derive"] }
 
 [dev-dependencies]
 rstest = "0.26.1"
-egui_kittest = "0.36.1"
+egui = { version = "0.37.0", features = ["default_fonts"] }
+egui_kittest = "0.37.0"
 
 [features]
 persistence = [

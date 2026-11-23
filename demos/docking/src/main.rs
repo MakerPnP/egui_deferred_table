@@ -204,7 +204,7 @@ impl<'a> egui_dock::TabViewer for TabViewer<'a> {
     type Tab = Tab;
 
     fn id(&mut self, tab: &mut Self::Tab) -> Id {
-        Id::new(self.title(tab).text())
+        Id::unique(self.title(tab).text())
     }
 
     fn title(&mut self, tab: &mut Self::Tab) -> WidgetText {
@@ -212,7 +212,7 @@ impl<'a> egui_dock::TabViewer for TabViewer<'a> {
     }
 
     fn ui(&mut self, ui: &mut Ui, tab: &mut Self::Tab) {
-        ui.push_id(ui.id().with(tab.name), |ui| {
+        ui.push_id(ui.scope_id().with(tab.name), |ui| {
             tab.kind.ui(ui, self.context);
         });
     }
