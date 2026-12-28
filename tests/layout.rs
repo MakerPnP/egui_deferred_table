@@ -66,7 +66,7 @@ fn a_table_in_a_scroll_area_is_between_the_content_above_and_below_it() {
             |ui, state: &mut TableState| {
                 egui::ScrollArea::both().max_height(200.0).show(ui, |ui| {
                     ui.label("above the table");
-                    DeferredTable::new(Id::new("table"))
+                    DeferredTable::new(Id::unique("table"))
                         .min_size((400.0, 400.0).into())
                         .show(ui, &mut state.rows, &mut state.renderer);
                     ui.label("below the table");

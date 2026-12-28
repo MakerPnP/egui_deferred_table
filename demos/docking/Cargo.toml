@@ -7,9 +7,9 @@ edition = "2024"
 egui_deferred_table = { path = "../.." }
 shared = { path = "../shared" }
 
-egui = { version = "0.36.0" }
-eframe = { version = "0.36.0"}
-egui_dock = "0.21.0"
+egui = { version = "0.37.0" }
+eframe = { version = "0.37.0"}
+egui_dock = "0.22.0"
 
 # time/date
 chrono = "0.4.41"
@@ -23,7 +23,7 @@ env_logger = "0.11.8"
 log = "0.4.27"
 
 [features]
-default-feautures = ["persistence"]
+default-features = ["persistence"]
 
 # enable preservation of state between restarts, e.g. user-adjusted column widths.
 persistence = [

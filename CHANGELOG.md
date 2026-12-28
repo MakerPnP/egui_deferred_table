@@ -32,6 +32,11 @@ For API migration details, see the git commit history and study the changes made
   used the column count and ordering, and filtered rows or columns were mapped through the ordering a second time, and
   only as many filter indexes as there are rows or columns were counted.
 
+
+## 0.5.0
+
+- [changed] Update to egui 0.37.0.
+
 ## 0.4.0 (2026/08/27)
 
 - [changed] Update to egui 0.36.0.

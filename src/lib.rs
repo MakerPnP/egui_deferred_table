@@ -586,12 +586,12 @@ impl<'a, DataSource> DeferredTable<'a, DataSource> {
                         }
 
                         // use the cells_viewport_rect for upper left and origin calculation
-                        let (first_column, first_column_index, first_column_visible_index, first_column_filtered_count) = range_and_index_for_offset(cells_viewport_rect.min.x, &state.column_widths, &column_ordering, &columns_to_filter, outer_inner_difference.x + 1.0).unwrap();
-                        let (first_row, first_row_index, first_row_visible_index, first_row_filtered_count) = range_and_index_for_offset(cells_viewport_rect.min.y, &state.row_heights, &row_ordering, &rows_to_filter, outer_inner_difference.y + 1.0).unwrap();
+                        let (first_column, first_column_index, first_column_visible_index, first_column_filtered_count) = range_and_index_for_offset(cells_viewport_rect.min.x, &state.column_widths, column_ordering, &columns_to_filter, outer_inner_difference.x + 1.0).unwrap();
+                        let (first_row, first_row_index, first_row_visible_index, first_row_filtered_count) = range_and_index_for_offset(cells_viewport_rect.min.y, &state.row_heights, row_ordering, &rows_to_filter, outer_inner_difference.y + 1.0).unwrap();
 
                         // use the total viewport (including header area) to find the last column and row
-                        let (last_column, _last_column_index, last_column_visible_index, last_column_filtered_count) = range_and_index_for_offset(viewport_rect.max.x, &state.column_widths, &column_ordering, &columns_to_filter, outer_inner_difference.x + 1.0).unwrap();
-                        let (last_row, _last_row_index, last_row_visible_index, last_row_filtered_count) = range_and_index_for_offset(viewport_rect.max.y, &state.row_heights, &row_ordering, &rows_to_filter, outer_inner_difference.y + 1.0).unwrap();
+                        let (last_column, _last_column_index, last_column_visible_index, last_column_filtered_count) = range_and_index_for_offset(viewport_rect.max.x, &state.column_widths, column_ordering, &columns_to_filter, outer_inner_difference.x + 1.0).unwrap();
+                        let (last_row, _last_row_index, last_row_visible_index, last_row_filtered_count) = range_and_index_for_offset(viewport_rect.max.y, &state.row_heights, row_ordering, &rows_to_filter, outer_inner_difference.y + 1.0).unwrap();
 
                         // note, if the scroll area doesn't line up exactly with the viewport, then we may have to render additional rows/columns that
                         // are outside of this rect
@@ -794,7 +794,7 @@ impl<'a, DataSource> DeferredTable<'a, DataSource> {
                                         &default_column_parameters
                                     });
 
-                                    let column_resize_id = ui.id().with("resize_column").with(mapped_column_index);
+                                    let column_resize_id = ui.scope_id().with("resize_column").with(mapped_column_index);
 
                                     let resize_line_points = [cell_rect.right_top(), cell_rect.right_bottom()];
                                     let resize_interact_rect = Rect::from(resize_line_points)
@@ -855,7 +855,7 @@ impl<'a, DataSource> DeferredTable<'a, DataSource> {
                                 }
 
                                 if matches!(cell_kind, CellKind::RowHeader) {
-                                    let row_resize_id = ui.id().with("resize_row").with(grid_row_index);
+                                    let row_resize_id = ui.scope_id().with("resize_row").with(grid_row_index);
 
                                     let resize_line_points = [cell_rect.left_bottom(), cell_rect.right_bottom()];
                                     let resize_interact_rect = Rect::from(resize_line_points)
@@ -901,7 +901,7 @@ impl<'a, DataSource> DeferredTable<'a, DataSource> {
                                 }
 
                                 if let Some(message) = drag_tooltip_message {
-                                    Tooltip::always_open(ctx.clone(), ui_layer_id, "_egui_deferred_table_resize_".into(), PopupAnchor::Pointer)
+                                    Tooltip::always_open(ctx.clone(), ui_layer_id, Id::unique("_egui_deferred_table_resize_"), PopupAnchor::Pointer)
                                         .gap(12.0)
                                         .show(|ui|{
                                             ui.horizontal(|ui|{
@@ -929,7 +929,7 @@ impl<'a, DataSource> DeferredTable<'a, DataSource> {
                                 };
 
                                 ui.allocate_rect(cell_clip_rect, Sense::hover());
-                                let response = ui.interact(header_interact_rect, ui.id().with("header").with(cell_id), Sense::click_and_drag());
+                                let response = ui.interact(header_interact_rect, ui.scope_id().with("header").with(cell_id), Sense::click_and_drag());
 
                                 if matches!(cell_kind, CellKind::ColumnHeader | CellKind::RowHeader) {
                                     response.dnd_set_drag_payload(cell_id);
@@ -987,7 +987,7 @@ impl<'a, DataSource> DeferredTable<'a, DataSource> {
                                 };
 
                                 if let Some(label) = &label {
-                                    //cell_ui.label(format!("{:?}", cell_ui.id()));
+                                    //cell_ui.label(format!("{:?}", cell_ui.scope_id()));
                                     let mut text = RichText::new(label);
 
                                     if monospace {
@@ -1018,7 +1018,7 @@ impl<'a, DataSource> DeferredTable<'a, DataSource> {
                                 if !matches!(cell_kind, CellKind::Corner) {
                                     if let Some(label) = label {
                                         if response.dragged() {
-                                            Tooltip::always_open(ctx.clone(), ui_layer_id, "_egui_deferred_table_dnd_".into(), PopupAnchor::Pointer)
+                                            Tooltip::always_open(ctx.clone(), ui_layer_id, Id::unique("_egui_deferred_table_dnd_"), PopupAnchor::Pointer)
                                                 .gap(12.0)
                                                 .show(|ui| {
                                                     ui.horizontal(|ui| {
@@ -1221,7 +1221,7 @@ impl<'a, DataSource> DeferredTable<'a, DataSource> {
                                     cell_ui.set_clip_rect(cell_inner_clip_rect);
                                     cell_ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
 
-                                    //cell_ui.label(format!("{:?}", cell_ui.id()));
+                                    //cell_ui.label(format!("{:?}", cell_ui.scope_id()));
 
                                     let mut handled = false;
 
@@ -1236,7 +1236,7 @@ impl<'a, DataSource> DeferredTable<'a, DataSource> {
 
                                                 egui::Window::new("")
                                                     .title_bar(false)
-                                                    .id(cell_ui.id().with("cell_editor"))
+                                                    .id(cell_ui.scope_id().with("cell_editor"))
                                                     .frame(editor_frame)
                                                     .constrain_to(cells_clip_rect)
                                                     .fixed_pos(cell_rect.min.sub(Vec2::splat(2.0)))

@@ -106,6 +106,7 @@ fn the_table_can_be_scrolled_away_from_the_row_afterwards() {
             delta: egui::vec2(0.0, 100.0),
             phase: egui::TouchPhase::Move,
             modifiers: egui::Modifiers::NONE,
+            source: egui::MouseWheelSource::Unknown,
         });
         harness.step();
     }

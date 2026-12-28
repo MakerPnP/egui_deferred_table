@@ -105,7 +105,7 @@ pub fn table_harness(state: TableState) -> Harness<'static, TableState> {
                 for line in 0..state.lines_above {
                     ui.label(format!("above the table {}", line));
                 }
-                let mut table = DeferredTable::new(Id::new("table"));
+                let mut table = DeferredTable::new(Id::unique("table"));
                 if let Some((row, align)) = state.scroll_to_row.take() {
                     table = table.scroll_to_row(row, align);
                 }

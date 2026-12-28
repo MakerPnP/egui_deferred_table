@@ -146,12 +146,12 @@ pub fn show_table(
     // here, match arms are the same, but the render types are different
     match renderer {
         ProjectionRenderer::Standard(renderer) => {
-            DeferredTable::new(ui.make_persistent_id(ui.id().with(table_index)))
+            DeferredTable::new(ui.make_persistent_id(ui.scope_id().with(table_index)))
                 .zero_based_headers()
                 .show(ui, data_source, renderer)
         }
         ProjectionRenderer::Alternative(renderer) => {
-            DeferredTable::new(ui.make_persistent_id(ui.id().with(table_index)))
+            DeferredTable::new(ui.make_persistent_id(ui.scope_id().with(table_index)))
                 .zero_based_headers()
                 .show(ui, data_source, renderer)
         }
