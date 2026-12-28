@@ -540,6 +540,10 @@ impl<'a, DataSource> DeferredTable<'a, DataSource> {
                         //ui.ctx().debug_painter().debug_rect(ui.max_rect(), Color32::RED, "mr");
 
                         fn range_and_index_for_offset(offset: f32, values: &[f32], map: &[usize], filter: &Option<&[usize]>, sizing: f32) -> Result<(Range<f32>, usize, usize, usize), ()> {
+                            // the offset is negative while the scroll area is scrolled past its top/left, i.e. when rubber-banding;
+                            // the first column/row is still the first one visible.
+                            let offset = offset.max(0.0);
+
                             let mut visible_index = 0;
                             let mut min = 0.0;
                             let mut max = 0.0;
@@ -606,6 +610,7 @@ impl<'a, DataSource> DeferredTable<'a, DataSource> {
 
                         trace!("first_column_index: {}, first_column_index: {}, first_column_visible_index: {}", first_column_index, first_column_index, first_column_visible_index);
                         trace!("first_row_index: {}, first_row_index: {}, first_row_visible_index: {}", first_row_index, first_row_index, first_row_visible_index);
+                        trace!("last_row_visible_index: {}, last_row_filtered_count: {}", last_row_visible_index, last_row_filtered_count);
 
                         let cell_origin = CellIndex {
                             row: first_row_visible_index,
