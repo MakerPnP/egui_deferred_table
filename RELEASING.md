@@ -6,7 +6,7 @@ Check CI status:
 
 Format code:
 
-    $ ./cargo_all +nightly fmt
+    $ ./cargo_all.sh +nightly fmt
     $ git commit -m "Format with rustfmt"
 
 Set variables:

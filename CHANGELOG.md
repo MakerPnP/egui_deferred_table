@@ -11,7 +11,9 @@ Possible log types:
 
 For API migration details, see the git commit history and study the changes made to the demos.
 
-## Unreleased
+## 0.5.0
+
+- [changed] Update to egui 0.37.0.
 
 - [added] Scroll a row into view, with `DeferredTable::scroll_to_row`, given by its data index, at the nearest edge or
   aligned to the top, center or bottom.  See the 'sparse' demo's "Scroll to row" control.
@@ -33,11 +35,6 @@ For API migration details, see the git commit history and study the changes made
 - [fixed] A table with filtered rows scrolls to its last row, no further and no less: the height of the filtered rows
   used the column count and ordering, and filtered rows or columns were mapped through the ordering a second time, and
   only as many filter indexes as there are rows or columns were counted.
-
-
-## 0.5.0
-
-- [changed] Update to egui 0.37.0.
 
 ## 0.4.0 (2026/08/27)
 
